@@ -67,7 +67,7 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 ## [1.0.143] - 2026-11-15
 ### Changed
 - Target .NET 11 and enable runtime-async (#139)
-- Generator now uses the shared Credfeto.SourceGeneration.Helpers package (0.0.6.369) instead of its duplicated local CodeBuilder (#136)
+- Generator uses the shared Credfeto.SourceGeneration.Helpers package, not a local CodeBuilder (#136)
 - SDK - Updated DotNet SDK to 11.0.100
 - Dependencies - Updated Microsoft.CodeAnalysis.Analyzers to 5.12.0
 - Dependencies - Updated Microsoft.CodeAnalysis.CSharp to 5.12.0
@@ -130,8 +130,8 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [1.0.137] - 2026-09-09
 ### Fixed
-- Narrowed the GeneratorStripsGitHashFromVersion test assertion to only check the generated Version constant line, so the generator's DEBUG-only diagnostic dump of the raw, unstripped version is no longer mistaken for a bug
-- Corrected NuGet package metadata (IncludeAssets, xunit AOT variant) in the test projects so dotnet buildcheck passes
+- Narrowed the GeneratorStripsGitHashFromVersion test assertion to the generated Version constant line
+- Corrected NuGet package metadata (IncludeAssets, xunit AOT variant) in the test projects
 ### Changed
 - SDK - Updated DotNet SDK to 10.0.401
 
@@ -146,12 +146,12 @@ Releases that have at least been deployed to staging, BUT NOT necessarily releas
 
 ## [1.0.134] - 2026-07-15
 ### Fixed
-- Remove shared mutable HashSet from incremental generator to fix disappearing generated VersionInformation class on incremental builds
-- Reduce incremental generator pipeline work and fix model equality so the generator caches correctly across incremental builds
-- Escape attribute values emitted into generated source to prevent invalid C# when values contain quotes, backslashes, or newlines
-- Assembly attribute edits in a separate syntax tree do not invalidate the cached namespace transform, leaving stale Version/Product/Company/Copyright constants (#112)
+- Remove shared mutable HashSet from the generator that made VersionInformation disappear
+- Reduce incremental generator pipeline work and fix model equality so the generator caches correctly
+- Escape attribute values emitted into generated source to prevent invalid C#
+- Assembly attribute edits in a separate syntax tree now invalidate the cached constants (#112)
 ### Changed
-- Reduced allocations in CodeBuilder by writing indentation directly to the StringBuilder instead of allocating an intermediate padded string
+- Reduced allocations in CodeBuilder by writing indentation directly to the StringBuilder
 - Dependencies - Updated Meziantou.Analyzer to 3.0.122
 - Dependencies - Updated Microsoft.CodeAnalysis.Analyzers to 5.6.0
 - Dependencies - Updated Microsoft.CodeAnalysis.CSharp to 5.6.0
