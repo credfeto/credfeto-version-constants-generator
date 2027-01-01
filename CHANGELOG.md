@@ -12,6 +12,7 @@ Please ADD ALL Changes to the UNRELEASED SECTION and not a specific release
 ### Security
 ### Added
 ### Fixed
+- Build: remove obsolete SecurityCodeScan and SourceLink.Create.CommandLine references
 ### Changed
 - Dependencies - Updated Roslynator.Analyzers to 5.1.0
 - Dependencies - Updated Credfeto.SourceGeneration.Helpers to 0.0.9.643
